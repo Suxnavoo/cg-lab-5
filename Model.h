@@ -18,9 +18,8 @@
 #include <sstream>
 #include <iostream>
 #include <vector>
+
 using namespace std;
-
-
 
 struct Vertex {
 	glm::vec3 Positon;
@@ -78,6 +77,17 @@ private:
 			vector.y = mesh->mVertices[i].y;
 			vector.z = mesh->mVertices[i].z;
 			vertex.Positon = vector;
+
+			if (mesh->HasNormals())
+			{
+				vertex.Normal = glm::vec3(
+					mesh->mNormals[i].x,
+					mesh->mNormals[i].y,
+					mesh->mNormals[i].z
+				);
+			}
+
+			vertices.push_back(vertex);
 		}
 
 		for (unsigned int i = 0; i < mesh->mNumFaces; i++)
