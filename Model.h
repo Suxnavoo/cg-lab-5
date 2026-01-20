@@ -1,14 +1,16 @@
-#include <GL/GL.h>
+#ifndef MODEL_H
+#define MODEL_H
+
+#include <GL/glew.h>
 #include "GLFW/glfw3.h"
 
-#include <glm.hpp>
-#include <gtc/matrix_transform.hpp>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 #include <assimp/Importer.hpp>
 #include <assimp/scene.h>
 #include <assimp/postprocess.h>
 
 #include "Mesh.h"
-#include "Vertex.h"
 #include "Shader.h"
 
 #include <string>
@@ -18,8 +20,12 @@
 #include <vector>
 using namespace std;
 
-#ifndef MODEL_H
-#define MODEL_H
+
+
+struct Vertex {
+	glm::vec3 Positon;
+	glm::vec3 Normal;
+};
 
 class Model
 {
@@ -38,7 +44,8 @@ public:
 
 	void Draw(Shader& shader)
 	{
-		
+		for (unsigned int i = 0; i < meshes.size(); i++)
+			meshes[i].Draw();
 	}
 
 private:

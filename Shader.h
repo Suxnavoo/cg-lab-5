@@ -1,3 +1,6 @@
+#ifndef SHADER_H
+#define SHADER_H
+
 #include <GL/glew.h>
 #include <string>
 #include <fstream>
@@ -5,9 +8,6 @@
 #include <iostream>
 
 using namespace std;
-
-#ifndef SHADER_H
-#define SHADER_H
 
 class Shader
 {

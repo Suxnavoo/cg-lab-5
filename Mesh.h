@@ -1,14 +1,18 @@
-#include <iostream>
-#include <vector>
-#include <GL/GL.h>
-#include "glm/glm/glm.hpp"
-#include "glm/glm/gtc/matrix_transform.hpp"
+#ifndef MESH_H
+#define MESH_H
+
+#include "GL/glew.h"
+#include <glm\glm.hpp>
+#include <glm\gtc\matrix_transform.hpp>
 #include "Shader.h"
+#include <vector>
 
 using namespace std;
 
-#ifndef MESH_H
-#define MESH_H
+struct Vertex {
+	glm::vec3 Positon;
+	glm::vec3 Normal;
+};
 
 class Mesh {
 public:
@@ -34,6 +38,12 @@ private:
 	unsigned int VBO, EBO;
 	void setupMesh()
 	{
+		glGenVertexArrays(1, &VAO);
+		glGenBuffers(1, &VBO);
+		glGenBuffers(1, &EBO);
+
+		glBindVertexArray(VAO);
+
 		glBindBuffer(GL_ARRAY_BUFFER, VBO);
 		glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(Vertex), &vertices[0], GL_STATIC_DRAW);
 
